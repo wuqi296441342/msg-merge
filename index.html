@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Msg Merge · 本地消息模板批量填充器</title>
+<style>
+body{max-width:780px;margin:48px auto;padding:0 24px;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1f2328}
+h1{font-size:28px;margin-bottom:8px}
+h2{font-size:20px;margin-top:32px;border-bottom:1px solid #d0d7de;padding-bottom:6px}
+a{color:#0969da}
+code,pre{background:#f6f8fa;border-radius:4px}
+code{padding:2px 5px}
+pre{padding:12px 16px;overflow-x:auto;font-size:14px}
+li{margin:6px 0}
+.lead{color:#57606a;font-size:17px}
+.buy{display:inline-block;background:#0969da;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin:10px 0}
+.buy:hover{background:#0757ab}
+.note{background:#ffebe9;border-left:4px solid #cf222e;padding:10px 14px;margin:18px 0}
+.foot{color:#57606a;font-size:13px;margin-top:40px;border-top:1px solid #d0d7de;padding-top:14px}
+</style>
+</head>
+<body>
+<h1>Msg Merge · 本地消息模板批量填充</h1>
+<p class="lead">客户名单 CSV 加一个带 <code>{{字段}}</code> 的模板，本机批量生成每条都不一样的私信/跟进消息，自动标出缺失变量，客户信息不上传。</p>
+
+<div class="note">纯本地单文件 · 零依赖 · 零账号 · 不联网 · 不上传任何一条客户信息</div>
+
+<ul>
+  <li>读 <code>.csv</code> / <code>.json</code> 客户名单 + <code>.txt</code> / <code>.md</code> 模板文件</li>
+  <li><code>{{姓名}}</code>、<code>{{订单号}}</code> 占位符逐行替换，自动检测缺失变量并标记</li>
+  <li>导出消息 CSV（Excel 直开）+ Markdown 预览 + JSON 明细</li>
+  <li>支持多模板目录批量生成（Pro）与设置默认值（Pro）</li>
+  <li>免费版单次最多 50 条、单模板；<strong>¥29 买断</strong>解锁无限条 + 多模板目录 + 自定义默认值</li>
+</ul>
+
+<h2>快速试用</h2>
+<pre>python msg_merge.py merge --in contacts.csv --tpl message.txt --out dist
+python msg_merge.py merge --in contacts.csv --tpl tpls/ --default "优惠码=VIP10" --out dist --code 你的授权码
+set MM_CODE=你的授权码</pre>
+<p>模板示例：</p>
+<pre>你好 {{姓名}}，你的订单 {{订单号}} 已发货，请注意查收。</pre>
+<p>付款后爱发电自动发送一码一单的 Pro 授权码，长期有效。</p>
+
+<p><a class="buy" href="https://afdian.com/a/local-ai-tools?plan_id=f3eca50801a411f295cf52540083324c">¥29 买断 · 微信 / 支付宝（爱发电自动发码）</a></p>
+
+<h2>适合谁</h2>
+<ul>
+  <li>电商 / 私域运营：订单通知、发货提醒、售后跟进，一键生成不重样</li>
+  <li>独立站卖家：按姓名、订单号、产品名批量生成个性化邮件</li>
+  <li>不想把客户名单交给在线群发/合并工具的人</li>
+</ul>
+
+<h2>隐私</h2>
+<p>全部填充与预览都在本机完成，不调用在线接口，不上传任何一条客户姓名、手机号与订单。</p>
+
+<p class="foot">Msg Merge · 本地工具系列 · 30/30 实测通过 · 购买支持：爱发电（微信 / 支付宝）</p>
+</body>
+</html>
